@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #071014;
+  --color-surface: #10191e;
+  --color-raised: #18262c;
+  --color-well: #050b0d;
+  --color-line: #24363e;
+  --color-fg: #e7f3ee;
+  --color-muted: #93aaa2;
+  --color-phosphor: #3ddec4;
+  --color-phosphor-dim: #14332e;
+  --color-amber: #e4a15a;
+  --color-amber-dim: #3a2c18;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 40%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 40%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+@layer components {
+  .panel {
+    background: color-mix(in oklab, var(--color-surface) 94%, transparent);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+  }
+
+  .well {
+    background: var(--color-well);
+    border-radius: 0.9rem;
+    box-shadow:
+      inset 0 0 0 1px var(--color-line),
+      inset 0 0 40px color-mix(in oklab, var(--color-phosphor) 10%, transparent);
+  }
+
+  .result-figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.5rem, 5.2vw, 2.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .chip-row {
+    scrollbar-width: none;
+  }
+
+  .chip-row::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
